@@ -987,7 +987,7 @@ Mirsana — Precision in every curve.
           <label style="font-size:12.5px; color:var(--text-muted);" for="mEmail">Email Address</label>
           <input class="modal-field" id="mEmail" type="email" required placeholder="hello@studio.com">
         </div>
-        <button class="tier-btn" style="background:var(--accent); border-color:var(--accent); color:#FFF; margin-top:6px;" type="submit">Confirm Reservation</button>
+        <button class="tier-btn" style="background:var(--accent); border-color:var(--accent); color:#FFF; margin-top:6px;" type="submit">Continue on WhatsApp ↗</button>
       </form>
     </div>
   </div>
@@ -1346,6 +1346,8 @@ Mirsana — Precision in every curve.
   };
 
   let scale = 'indie';
+  let selectedPlanText = '';
+  const WA_NUMBER = '201012428758';
   const tierGrid = document.getElementById('tierGrid');
   const modal = document.getElementById('licenseModal');
   const modalPlan = document.getElementById('modalPlan');
@@ -1376,7 +1378,8 @@ Mirsana — Precision in every curve.
   tierGrid.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-buy]');
     if (!btn) return;
-    modalPlan.textContent = `SELECTED LICENSE: ${btn.getAttribute('data-buy')}`;
+    selectedPlanText = btn.getAttribute('data-buy') || 'Mirsana License';
+    modalPlan.textContent = `SELECTED LICENSE: ${selectedPlanText}`;
     modal.classList.add('open');
   });
 
@@ -1385,9 +1388,21 @@ Mirsana — Precision in every curve.
   document.getElementById('licenseForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const nm = document.getElementById('mName').value.trim();
+    const em = document.getElementById('mEmail').value.trim();
+    const scaleLabel = scale === 'studio' ? 'Studio / Agency (Up to 15 seats)' : 'Individual / Small Team';
+    const msg = [
+      'Hello Al-Amir-Ayman! 👋',
+      'I would like to license the Mirsana / ميرسانا Typeface:',
+      `• Plan: ${selectedPlanText}`,
+      `• License Scale: ${scaleLabel}`,
+      `• Name / Studio: ${nm}`,
+      `• Email: ${em}`,
+    ].join('\n');
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
     modal.classList.remove('open');
     e.target.reset();
-    showToast(`Reserved for ${nm || 'you'} — Mirsana 2027!`);
+    showToast('Opening WhatsApp with your license details...');
   });
 
   /* Init */
